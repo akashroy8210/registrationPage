@@ -16,7 +16,7 @@
 
 .reg-card {
   width: 70%;
-  height: 73vh;
+  min-height: 73vh;
   background: var(--card-bg);
   border-radius: 22px;
   box-shadow: 0 20px 50px rgba(24, 33, 44, 0.14), 0 8px 20px rgba(0, 0, 0, 0.06);
