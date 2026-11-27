@@ -1,0 +1,40 @@
+.phone-row {
+  display: flex;
+  gap: 14px;
+}
+
+.phone-code {
+  width: 78px;
+  flex-shrink: 0;
+}
+
+.phone-number {
+  flex: 1;
+  min-width: 0;
+}
+
+.confirm-email-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.email-status {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.status-error {
+  color: var(--error);
+}
+
+.status-success {
+  color: var(--success);
+}
+
+@media (max-width: 768px) {
+  .confirm-email-row {
+    grid-template-columns: 1fr;
+  }
+}
+

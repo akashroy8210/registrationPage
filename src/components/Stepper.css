@@ -1,0 +1,246 @@
+.reg-sidebar {
+  background: var(--orange-soft);
+  border-right: 1px solid var(--border-soft);
+  padding: 32px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sidebar-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0 0 28px;
+}
+
+.sidebar-title {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.instructions-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color:#E55A2B;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.instructions-link-btn .info-icon {
+  color: #E55A2B;
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+}
+
+.instructions-link-btn:hover {
+  color: #9a3412;
+}
+
+.sidebar-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  position: relative;
+}
+
+.sidebar-step-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
+.sidebar-step-item:not(:last-child)::before,
+.sidebar-step-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: calc(100% + 4px);
+  width: 2px;
+  height: 48px;
+}
+
+.sidebar-step-item:not(:last-child)::before {
+  transform: translateX(-50%);
+  background-color: var(--border-soft);
+}
+
+.sidebar-step-item:not(:last-child)::after {
+  background-color: var(--orange-action);
+  transform-origin: top center;
+  transform: translateX(-50%) scaleY(0);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sidebar-step-item.is-active:not(:last-child)::before,
+.sidebar-step-item.is-active:not(:last-child)::after {
+  left: 16px;
+}
+
+.sidebar-step-item.is-completed:not(:last-child)::after {
+  transform: translateX(-50%) scaleY(1);
+}
+
+.step-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.step-circle.is-active {
+  width: 32px;
+  height: 32px;
+  font-size: 15px;
+  background-color: var(--orange-accent);
+  color: var(--text);
+}
+
+.step-circle.is-completed {
+  background-color: var(--orange-action);
+  color: #ffffff;
+}
+
+.step-circle.is-upcoming {
+  background-color: var(--border-soft);
+  color: var(--text);
+}
+
+.sidebar-step-label {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.sidebar-step-item.is-active .sidebar-step-label {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.sidebar-step-item.is-completed .sidebar-step-label {
+  color: var(--text);
+}
+
+.sidebar-footer {
+  border-top: 1px solid var(--border-soft);
+  padding-top: 18px;
+}
+
+.sidebar-fee-caption {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--placeholder);
+}
+
+.sidebar-fee-amount {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.sidebar-fee-amount strong {
+  font-size: 20px;
+  color: var(--text);
+  margin-right: 4px;
+}
+
+.sidebar-fee-amount span{
+  color: black;
+  font-weight: 400;
+}
+
+.mobile-stepper {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .reg-sidebar {
+    display: none;
+  }
+
+  .mobile-stepper {
+    display: block;
+    padding: 16px 18px 12px;
+    border-bottom: 1px solid var(--border-soft);
+    background-color: var(--page-bg);
+  }
+
+  .mobile-stepper-track {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .mobile-step-node {
+    display: flex;
+    align-items: center;
+    flex: 1;
+  }
+
+  .mobile-step-node:last-child {
+    flex: 0 0 auto;
+  }
+
+  .mobile-step-line {
+    position: relative;
+    flex: 1;
+    height: 1.5px;
+    background-color: var(--border-soft);
+    margin: 0 6px;
+    overflow: hidden;
+  }
+
+  .mobile-step-line::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--orange-action);
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mobile-step-line.is-completed::after {
+    transform: scaleX(1);
+  }
+
+  .mobile-stepper-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+  }
+
+  .mobile-step-caption {
+    font-weight: 700;
+    color: var(--text);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-step-item:not(:last-child)::after,
+  .mobile-step-line::after {
+    transition: none;
+  }
+}

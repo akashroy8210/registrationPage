@@ -1,0 +1,99 @@
+.review-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.review-cards .summary-card {
+  padding: 10px 14px;
+}
+
+.review-cards .summary-grid {
+  gap: 6px 14px;
+}
+
+.review-cards .summary-grid dt {
+  font-size: 0.78rem;
+  margin-bottom: 1px;
+}
+
+.review-cards .summary-grid dd {
+  font-size: 0.94rem;
+}
+
+.summary-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.summary-card-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.edit-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--orange-action);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.summary-span-email,
+.summary-span-school {
+  grid-column: span 2;
+}
+
+.review-fee-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text);
+  padding: 4px 0;
+}
+
+.agreements-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.agreement-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.94rem;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.agreement-item input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--orange-action);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.req-star {
+  color: var(--error);
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .summary-span-email,
+  .summary-span-school {
+    grid-column: span 1;
+  }
+}
+

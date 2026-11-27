@@ -1,0 +1,52 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  font-family: var(--font-sans);
+}
+
+:root {
+  /* brand: one orange family, red only for errors */
+  --orange-accent: #e55a2b;
+  --orange-action: #c2410c;
+  --orange-soft: #fff4e8;
+  --error: #b91c1c;
+  --success: #15803d;
+
+  /* text */
+  --text: black;
+  --text-muted: #475569;
+  --placeholder: #292524;
+
+  /* lines */
+  --border-field: #8a94a6;
+  --border-soft: #e2e8f0;
+
+  /* surfaces */
+  --header-bg: #ffe5a3;
+  --footer-bg: #fff7de;
+  --page-bg: #fff4e8;
+  --card-bg: #ffffff;
+  --bg-readonly: #f1f5f9;
+  --bg-error: #fef2f2;
+  --form-header-bg:#FFB347;
+
+  --font-sans: 'Montserrat', sans-serif;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background-color: var(--page-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}

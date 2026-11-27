@@ -1,0 +1,94 @@
+.floating-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 52px;
+  border: 1px solid var(--border-field);
+  border-radius: 10px;
+  background-color: var(--card-bg);
+  transition: border-color 0.15s ease;
+}
+
+.floating-field:focus-within {
+  border: 2px solid var(--orange-accent);
+  outline: 3px solid rgba(229, 90, 43, 0.2);
+}
+
+.floating-field.has-error {
+  border-color: var(--error);
+}
+
+.floating-field.is-readonly {
+  background-color: var(--bg-readonly);
+}
+
+.floating-label {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  padding: 0 6px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--placeholder);
+  background-color: transparent;
+  line-height: 1.2;
+  pointer-events: none;
+  transition:
+    top 0.18s ease,
+    transform 0.18s ease,
+    font-size 0.18s ease,
+    color 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.floating-field:focus-within .floating-label,
+.floating-field:has(input:not(:placeholder-shown)) .floating-label,
+.floating-field:has(input[type='date']) .floating-label,
+.floating-field:has(select) .floating-label {
+  top: -9px;
+  transform: translateY(0);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background-color: #ffffff;
+}
+
+.floating-field:focus-within .floating-label {
+  color: var(--orange-accent);
+}
+
+.floating-field.has-error .floating-label {
+  color: var(--error);
+}
+
+.floating-field.is-readonly .floating-label {
+  background: linear-gradient(to bottom, #ffffff 50%, var(--bg-readonly) 50%);
+}
+
+.floating-field input,
+.floating-field select {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0 16px;
+  font-size: 15px;
+  color: var(--text);
+  border-radius: 10px;
+}
+
+.floating-field input::placeholder {
+  color: transparent;
+  transition: color 0.15s ease;
+}
+
+.floating-field:focus-within input::placeholder {
+  color: var(--placeholder);
+}
+
+.floating-field input[readonly] {
+  cursor: not-allowed;
+  color: var(--text-muted);
+}
